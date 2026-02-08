@@ -1,1 +1,2 @@
-﻿Gelato POS
+# gelato-pos
+

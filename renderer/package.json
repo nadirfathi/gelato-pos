@@ -1,0 +1,23 @@
+{
+  "name": "gelato-pos",
+  "private": true,
+  "workspaces": ["renderer"],
+  "scripts": {
+    "dev": "npm-run-all -p dev:renderer dev:electron",
+    "dev:renderer": "npm --workspace renderer run dev",
+    "dev:electron": "wait-on http://localhost:3000 && electron -r ts-node/register electron/main.ts",
+    "build": "npm-run-all build:renderer build:electron",
+    "build:renderer": "npm --workspace renderer run build",
+    "build:electron": "tsc -p electron/tsconfig.json",
+    "pack": "npm run build && electron-builder"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "electron": "^30.0.0",
+    "electron-builder": "^24.0.0",
+    "npm-run-all": "^4.1.5",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.0.0",
+    "wait-on": "^7.0.1"
+  }
+}
